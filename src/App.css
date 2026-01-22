@@ -1,38 +1,496 @@
 .App {
   text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+  min-height: 100vh;
+  background: #000000;
 }
 
 .App-header {
-  background-color: #282c34;
+  background: linear-gradient(135deg, #000000 0%, #0a0a0f 50%, #1a1a2e 100%);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
   color: white;
+  padding: 30px 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  position: relative;
+  overflow: hidden;
 }
 
-.App-link {
-  color: #61dafb;
+/* Batman symbol background effect */
+.App-header::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(30, 64, 175, 0.1) 0%, rgba(0, 0, 0, 0) 70%);
+  z-index: 0;
 }
 
-@keyframes App-logo-spin {
+.app-title {
+  font-size: 3rem;
+  margin-bottom: 40px;
+  color: #ffffff;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.7), 0 0 40px rgba(30, 64, 175, 0.5);
+  letter-spacing: 2px;
+  font-weight: 800;
+  text-transform: uppercase;
+  position: relative;
+  z-index: 1;
+  font-family: 'Bebas Neue', 'Arial Black', sans-serif;
+}
+
+.app-title::after {
+  content: '🦇';
+  margin-left: 15px;
+  font-size: 2.5rem;
+}
+
+.toggle-btn {
+  padding: 16px 40px;
+  font-size: 18px;
+  color: white;
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  margin-bottom: 40px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  min-width: 220px;
+  position: relative;
+  z-index: 1;
+  font-family: 'Bebas Neue', 'Arial Black', sans-serif;
+  clip-path: polygon(10% 0%, 90% 0%, 100% 50%, 90% 100%, 10% 100%, 0% 50%);
+  background: linear-gradient(45deg, #000000, #1e3a8a);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5), 0 0 10px rgba(30, 64, 175, 0.3);
+}
+
+.toggle-btn.show {
+  background: linear-gradient(45deg, #000000, #1e3a8a);
+}
+
+.toggle-btn.hide {
+  background: linear-gradient(45deg, #7f1d1d, #000000);
+}
+
+.toggle-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6), 0 0 15px rgba(30, 64, 175, 0.5);
+}
+
+.toggle-btn:active {
+  transform: translateY(-1px);
+}
+
+.timer-container {
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+  padding: 25px;
+  border-radius: 0;
+  margin-bottom: 40px;
+  width: 100%;
+  max-width: 350px;
+  border: 2px solid #1e3a8a;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(30, 64, 175, 0.2);
+  position: relative;
+  z-index: 1;
+  clip-path: polygon(0% 0%, 100% 0%, 95% 100%, 5% 100%);
+}
+
+.timer-container::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, #1e3a8a, #000000, #1e3a8a);
+  z-index: -1;
+  clip-path: polygon(0% 0%, 100% 0%, 95% 100%, 5% 100%);
+}
+
+.timer-title {
+  margin: 0 0 15px 0;
+  color: #d1d5db;
+  font-size: 1.2rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.timer-display {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 10px 0;
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.8), 0 0 30px rgba(30, 64, 175, 0.5);
+  font-family: 'Courier New', monospace;
+  letter-spacing: 2px;
+}
+
+.mount-time {
+  color: #9ca3af;
+  font-size: 0.9rem;
+  opacity: 0.8;
+  font-family: 'Courier New', monospace;
+}
+
+.profile-card {
+  background: linear-gradient(145deg, #000000, #0f172a);
+  border-radius: 0;
+  padding: 40px;
+  max-width: 700px;
+  margin: 20px 0 40px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8), 0 0 30px rgba(30, 64, 175, 0.3);
+  text-align: center;
+  animation: fadeIn 0.6s ease-out;
+  border: 3px solid #1e3a8a;
+  position: relative;
+  z-index: 1;
+  clip-path: polygon(2% 0%, 98% 0%, 100% 5%, 100% 95%, 98% 100%, 2% 100%, 0% 95%, 0% 5%);
+}
+
+.profile-card::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  right: -3px;
+  bottom: -3px;
+  background: linear-gradient(45deg, #1e3a8a, #000000, #1e3a8a);
+  z-index: -1;
+  clip-path: polygon(2% 0%, 98% 0%, 100% 5%, 100% 95%, 98% 100%, 2% 100%, 0% 95%, 0% 5%);
+}
+
+.profile-image {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 5px solid #1e3a8a;
+  margin-bottom: 25px;
+  box-shadow: 0 0 30px rgba(30, 64, 175, 0.7), 0 0 60px rgba(0, 0, 0, 0.5);
+  transition: transform 0.3s ease;
+  filter: grayscale(20%) contrast(110%);
+}
+
+.profile-image:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 40px rgba(30, 64, 175, 0.9), 0 0 80px rgba(0, 0, 0, 0.7);
+}
+
+.profile-name {
+  color: #ffffff;
+  margin-bottom: 15px;
+  font-size: 2.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.5), 0 0 30px rgba(30, 64, 175, 0.3);
+  font-family: 'Bebas Neue', 'Arial Black', sans-serif;
+  position: relative;
+  display: inline-block;
+}
+
+.profile-name::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 25%;
+  width: 50%;
+  height: 3px;
+  background: linear-gradient(to right, transparent, #1e3a8a, transparent);
+}
+
+.profile-profession {
+  color: #d1d5db;
+  margin-bottom: 30px;
+  font-size: 1.6rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-family: 'Bebas Neue', 'Arial Black', sans-serif;
+}
+
+.bio-container {
+  background: rgba(15, 23, 42, 0.9);
+  padding: 30px;
+  border-radius: 0;
+  margin-top: 25px;
+  text-align: left;
+  border-left: 4px solid #1e3a8a;
+  border-right: 4px solid #1e3a8a;
+  position: relative;
+}
+
+.bio-container::before {
+  content: '⚖️';
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #000000;
+  padding: 0 15px;
+  font-size: 1.5rem;
+}
+
+.bio-title {
+  color: #ffffff;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #1e3a8a;
+  padding-bottom: 15px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+.bio-text {
+  color: #e5e7eb;
+  line-height: 1.8;
+  font-size: 1.1rem;
+  margin: 0;
+  text-align: justify;
+  font-family: 'Georgia', serif;
+}
+
+.info-container {
+  margin-top: 35px;
+  padding: 30px;
+  background: rgba(30, 58, 138, 0.15);
+  border-radius: 0;
+  border: 2px solid #1e3a8a;
+  border-top: 4px solid #7f1d1d;
+}
+
+.info-title {
+  color: #ffffff;
+  margin-bottom: 25px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  position: relative;
+  display: inline-block;
+}
+
+.info-title::after {
+  content: '🦇';
+  margin-left: 10px;
+  font-size: 1.3rem;
+}
+
+.info-item {
+  margin: 15px 0;
+  color: #e5e7eb;
+  font-size: 1.1rem;
+  text-align: left;
+  padding-left: 25px;
+  position: relative;
+  font-family: 'Courier New', monospace;
+}
+
+.info-item::before {
+  content: '▶';
+  color: #7f1d1d;
+  position: absolute;
+  left: 0;
+  font-weight: bold;
+}
+
+.info-item strong {
+  color: #93c5fd;
+  margin-right: 15px;
+  min-width: 140px;
+  display: inline-block;
+}
+
+.instructions {
+  margin-top: 40px;
+  padding: 30px;
+  background: rgba(0, 0, 0, 0.8);
+  border-radius: 0;
+  max-width: 700px;
+  backdrop-filter: blur(10px);
+  border: 2px solid #1e3a8a;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  position: relative;
+  z-index: 1;
+  clip-path: polygon(5% 0%, 95% 0%, 100% 10%, 100% 90%, 95% 100%, 5% 100%, 0% 90%, 0% 10%);
+}
+
+.instructions-title {
+  color: #ffffff;
+  margin-bottom: 25px;
+  font-size: 1.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-family: 'Bebas Neue', 'Arial Black', sans-serif;
+  position: relative;
+}
+
+.instructions-title::before {
+  content: '🦇';
+  position: absolute;
+  left: -35px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.instructions-title::after {
+  content: '🦇';
+  position: absolute;
+  right: -35px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.instructions-list {
+  text-align: left;
+  color: #d1d5db;
+  padding-left: 25px;
+  margin: 0;
+}
+
+.instructions-list li {
+  margin-bottom: 15px;
+  line-height: 1.6;
+  font-size: 1.05rem;
+  padding-left: 10px;
+  position: relative;
+}
+
+.instructions-list li::before {
+  content: '•';
+  color: #7f1d1d;
+  font-size: 1.5rem;
+  position: absolute;
+  left: -20px;
+  top: -2px;
+}
+
+.instructions-list li:last-child {
+  margin-bottom: 0;
+}
+
+/* Batman-themed animations */
+@keyframes fadeIn {
   from {
-    transform: rotate(0deg);
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+    filter: blur(5px);
   }
   to {
-    transform: rotate(360deg);
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
   }
+}
+
+@keyframes batSignal {
+  0% {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  }
+  50% {
+    box-shadow: 0 8px 32px rgba(30, 64, 175, 0.7), 0 0 40px rgba(30, 64, 175, 0.4);
+  }
+  100% {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* Apply bat signal animation to timer */
+.timer-container {
+  animation: batSignal 3s infinite;
+}
+
+/* Batman font import and fallbacks */
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Orbitron:wght@400;700&display=swap');
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .App-header {
+    padding: 20px 15px;
+  }
+  
+  .app-title {
+    font-size: 2.2rem;
+  }
+  
+  .profile-card {
+    padding: 25px;
+    margin: 20px 15px;
+  }
+  
+  .profile-name {
+    font-size: 2rem;
+  }
+  
+  .profile-profession {
+    font-size: 1.3rem;
+  }
+  
+  .timer-display {
+    font-size: 2.8rem;
+  }
+  
+  .bio-text, .info-item {
+    font-size: 1rem;
+  }
+  
+  .profile-image {
+    width: 180px;
+    height: 180px;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-title {
+    font-size: 1.8rem;
+  }
+  
+  .profile-image {
+    width: 150px;
+    height: 150px;
+  }
+  
+  .profile-name {
+    font-size: 1.8rem;
+  }
+  
+  .toggle-btn {
+    padding: 14px 30px;
+    font-size: 16px;
+    min-width: 200px;
+  }
+  
+  .info-item strong {
+    min-width: 120px;
+  }
+}
+
+/* Dark mode scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e3a8a;
+  border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7f1d1d;
 }
